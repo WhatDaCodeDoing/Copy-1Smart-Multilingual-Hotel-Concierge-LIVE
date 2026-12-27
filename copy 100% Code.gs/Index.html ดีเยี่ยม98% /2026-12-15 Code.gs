@@ -15,25 +15,22 @@ function getPlaces() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const sheet = ss.getSheetByName("ชีต1");
 
-  // ตรวจสอบว่าพบชีตหรือไม่
   if (!sheet) {
     throw new Error('ไม่พบชีตชื่อ "ชีต1" กรุณาตรวจสอบชื่อแท็บ');
   }
 
   const lastRow = sheet.getLastRow();
 
-  // กรณียังไม่มีข้อมูลสถานที่
   if (lastRow < 2) {
     Logger.log("No place data found.");
     return [];
   }
 
-  // อ่านข้อมูล A ถึง AB (28 คอลัมน์)
+  // อ่านข้อมูล A ถึง AD (30 คอลัมน์)
   const data = sheet
-    .getRange(2, 1, lastRow - 1, 28)
+    .getRange(2, 1, lastRow - 1, 30)
     .getDisplayValues();
 
-  // แปลงข้อมูลแต่ละแถวให้เป็น Object
   const places = data
     .filter(row => String(row[0]).trim() !== "")
     .map(row => ({
@@ -51,37 +48,38 @@ function getPlaces() {
       subcategoryEn: row[8],
       subcategoryJa: row[9],
 
+      
       address: row[10],
       distance: row[11],
+      addressEn: row[12],
+      addressJa: row[13],
 
       hours: {
-        monday: row[12],
-        tuesday: row[13],
-        wednesday: row[14],
-        thursday: row[15],
-        friday: row[16],
-        saturday: row[17],
-        sunday: row[18]
+        monday: row[14],
+        tuesday: row[15],
+        wednesday: row[16],
+        thursday: row[17],
+        friday: row[18],
+        saturday: row[19],
+        sunday: row[20]
       },
 
-      mapsLink: row[19],
+      mapsLink: row[21],
 
-      descriptionTh: row[20],
-      descriptionEn: row[21],
-      descriptionJa: row[22],
+      descriptionTh: row[22],
+      descriptionEn: row[23],
+      descriptionJa: row[24],
 
-      phone: row[23],
+      phone: row[25],
 
-      priceTh: row[24],
-      priceEn: row[25],
-      priceJa: row[26],
+      priceTh: row[26],
+      priceEn: row[27],
+      priceJa: row[28],
 
-      lastUpdated: row[27]
+      lastUpdated: row[29]
     }));
 
   Logger.log("Total places: " + places.length);
-
-  // แสดงตัวอย่างข้อมูล 3 รายการแรกใน Execution log
   Logger.log(JSON.stringify(places.slice(0, 3), null, 2));
 
   return places;
@@ -91,7 +89,11 @@ function getPlaces() {
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('Index')
     .setTitle('Smart Multilingual Hotel Concierge')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
+    .addMetaTag(
+      'google-site-verification',
+      'HIakOyhontcOAr5z8Fw3qzzOnC_AmqesECkH9gDQnWc'
+    );
 }
 
 function testPlaceHours() {
