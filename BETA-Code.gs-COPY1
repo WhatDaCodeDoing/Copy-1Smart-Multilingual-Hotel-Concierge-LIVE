@@ -124,8 +124,8 @@ function testPlaceHours() {
 
 
 const IMAGE_SYSTEM_CONFIG = {
-  ADMIN_FOLDER_ID: "1fdSAw9tKGUiPHwpJrdlTCi_iFT45FKij",
-  GUEST_FOLDER_ID: "16MDJjSavH28pOaE4fBVi6ANC9tF87JyI",
+  ADMIN_FOLDER_ID: "1WskSWR9L269FUlxWLWGsBnOIAls1k6ca",
+  GUEST_FOLDER_ID: "11fkLWwPIReqw21EGUNK9waD2EEyTh2_L",
 
   PLACE_SHEET: "ชีต1",
   IMAGE_SHEET: "PlaceImages",
@@ -674,9 +674,10 @@ function uploadToCloudinary_(blob, publicId) {
       Authorization: "Basic " + auth
     },
     payload: {
-      file: blob,
-      public_id: publicId
-    },
+  file: blob,
+  public_id: publicId,
+  folder: "smart-hotel-concierge-beta"
+},
     muteHttpExceptions: true
   });
 
